@@ -1,0 +1,133 @@
+<!-- قسم صور من بيئة العمل -->
+<section class="work-env-section" id="environment" dir="rtl">
+  <div class="container">
+    <h2 class="section-title">صور من <span>بيئة العمل</span></h2>
+    <p class="section-subtitle">لقطات من المخزون ومساحات التخزين.</p>
+
+    <div class="work-cards-grid">
+      <!-- البطاقة الأولى -->
+      <div class="work-card">
+        <img 
+          src="./images/work-1.jpg" 
+          alt="براميل سوداء وزرقاء على طبالي خشبية داخل المستودع" 
+          loading="lazy"
+        />
+        <div class="work-card-overlay">
+          <h3>ترتيب وتخزين المواد</h3>
+        </div>
+      </div>
+
+      <!-- البطاقة الثانية -->
+      <div class="work-card">
+        <img 
+          src="./images/work-2.jpg" 
+          alt="مستودع يحتوي على براميل وعبوات تخزين" 
+          loading="lazy"
+        />
+        <div class="work-card-overlay">
+          <h3>مستودع يحتوي على براميل وعبوات تخزين</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<img src="./images/logo.png" alt="شعار مؤسسة نشامى الزرقاء" class="site-logo" />
+.work-env-section {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #f8fafc;
+}
+
+.work-env-section .section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.work-env-section .section-title span {
+  color: #0d9488;
+}
+
+.work-env-section .section-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+.work-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.work-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 260px;
+  background-color: #cbd5e1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.work-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.work-card:hover img {
+  transform: scale(1.04);
+}
+
+.work-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.15) 55%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.work-card-overlay h3 {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  text-align: right;
+}
+const workImages = [
+  {
+    src: "./images/work-1.jpg",
+    alt: "براميل سوداء وزرقاء على طبالي خشبية داخل المستودع",
+    title: "ترتيب وتخزين المواد"
+  },
+  {
+    src: "./images/work-2.jpg",
+    alt: "مستودع يحتوي على براميل وعبوات تخزين",
+    title: "مستودع يحتوي على براميل وعبوات تخزين"
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.querySelector(".work-cards-grid");
+  if (!grid) return;
+
+  grid.innerHTML = workImages
+    .map(
+      (item) => `
+      <div class="work-card">
+        <img src="${item.src}" alt="${item.alt}" loading="lazy" />
+        <div class="work-card-overlay">
+          <h3>${item.title}</h3>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+});
+
